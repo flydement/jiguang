@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>借光 · Borrowed Light</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="moon" viewBox="0 0 24 24">
+          <path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11M17 3v6m-3-3h6" />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+          />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q6 7 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5" />
+        </symbol>
+        <symbol id="reset" viewBox="0 0 24 24">
+          <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+        </symbol>
+        <symbol id="help" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9 9a3 3 0 1 1 5 2.2q-2 1-2 3M12 17h.01" />
+        </symbol>
+        <symbol id="bulb" viewBox="0 0 24 24">
+          <path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4" />
+        </symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+        <symbol id="paw" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+          <ellipse cx="5" cy="10" rx="2.3" ry="3.1" />
+          <ellipse cx="10" cy="6" rx="2.3" ry="3.2" />
+          <ellipse cx="16" cy="6.5" rx="2.3" ry="3.2" />
+          <ellipse cx="20" cy="11" rx="2.2" ry="3" />
+          <path d="M6 16Q12 6 18 16Q22 23 13 20Q12 19 10 20Q2 22 6 16" />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <header>
+        <div class="brand">
+          <svg
+            viewBox="0 0 54 52"
+            style="width: 54px; height: 52px; stroke: none; fill: #ffda91"
+          >
+            <path d="M35 2A24 24 0 1 0 51 33A21 21 0 0 1 35 2" />
+            <path
+              fill="#090f20"
+              d="M11 40L13 20L21 27Q27 25 31 27L40 20L41 41Q26 50 11 40"
+            />
+            <circle cx="21" cy="34" r="2" />
+            <circle cx="32" cy="34" r="2" />
+            <path d="M41 4L43 10L49 12L43 14L41 20L39 14L33 12L39 10Z" />
+          </svg>
+          <div>借 光<small>BORROWED LIGHT</small></div>
+        </div>
+        <button id="chap"></button>
+        <nav>
+          <button id="audio" aria-label="音效"></button
+          ><button id="resetBtn" title="重置本夜" aria-label="重置本夜"></button
+          ><button id="helpBtn" title="玩法说明" aria-label="玩法说明"></button>
+        </nav>
+      </header>
+      <section>
+        <canvas
+          width="2400"
+          height="1240"
+          tabindex="0"
+          aria-label="拖动提灯，或用方向键移动选中的灯"
+        ></canvas>
+        <div id="status"></div>
+        <div id="tip" hidden></div>
+      </section>
+      <footer>
+        <div class="task">
+          <span id="goal"></span>
+          <div>
+            <b id="mission"></b>
+            <div id="detail"></div>
+          </div>
+        </div>
+        <label
+          >灯高<input
+            aria-label="灯高"
+            type="range"
+            min="30"
+            max="100"
+            value="60" /><output></output
+        ></label>
+        <div class="tools">
+          <button id="day"></button><button id="hint"></button>
+        </div>
+      </footer>
+    </main>
+    <dialog><div id="content"></div></dialog>
+    <script src="levels.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
