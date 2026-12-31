@@ -61,7 +61,7 @@
           </svg>
           <div>借 光<small>BORROWED LIGHT</small></div>
         </div>
-        <button id="chap"></button>
+        <button id="chap" aria-haspopup="dialog" title="选择关卡"></button>
         <nav>
           <button id="audio" aria-label="音效"></button
           ><button id="resetBtn" title="重置本夜" aria-label="重置本夜"></button
@@ -83,7 +83,7 @@
           <span id="goal"></span>
           <div>
             <b id="mission"></b>
-            <div id="detail"></div>
+            <div id="detail" aria-live="polite"></div>
           </div>
         </div>
         <label
@@ -99,7 +99,7 @@
         </div>
       </footer>
     </main>
-    <dialog><div id="content"></div></dialog>
+    <dialog aria-labelledby="dialogTitle"><div id="content"></div></dialog>
     <script src="levels.js"></script>
     <script src="art.js"></script>
     <script src="game.js"></script>

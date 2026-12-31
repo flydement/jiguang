@@ -32,14 +32,15 @@ const { chromium } = require('playwright'),
         const a = solutions[i][mobile ? 0 : Math.min(i, 4)]
         const b = await page.locator('canvas').boundingBox()
         async function drag(key, to) {
-          const from = await page.evaluate(
-            (key) => (key === 'p' ? p : fire),
-            key,
+          const from = await page.evaluate((key) => Jiguang.debug[key], key)
+          const view = await page.evaluate(
+            (mobile) => Jiguang.VIEWS[mobile ? 'mobile' : 'desktop'],
+            mobile,
           )
+          // 抓取点在灯座上方 35 个场景单位。
           const pos = (q) => [
-            b.x +
-              ((q.x - (mobile ? 142 : 0)) * b.width) / (mobile ? 916 : 1200),
-            b.y + ((q.y - 35) * b.height) / 620,
+            b.x + ((q.x - view.x) * b.width) / view.w,
+            b.y + ((q.y - 35 - view.y) * b.height) / view.h,
           ]
           if (mobile) {
             const touch = (type, [x, y]) =>
@@ -88,7 +89,7 @@ const { chromium } = require('playwright'),
       }
       assert.deepEqual(errors, [])
       await page.reload()
-      assert.equal(await page.evaluate(() => data.cleared), 8)
+      assert.equal(await page.evaluate(() => Jiguang.debug.data.cleared), 8)
     }
   } finally {
     await browser.close()
